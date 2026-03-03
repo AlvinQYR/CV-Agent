@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "meta", "page", "typography", "tiers", "limits", "sectionOrder"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "meta": {
+      "type": "object",
+      "required": ["country", "language", "industry", "roleFamily", "seniority", "pageSize"],
+      "properties": {
+        "country": { "type": "string", "minLength": 2 },
+        "language": { "type": "string", "minLength": 2 },
+        "industry": { "type": "string", "minLength": 1 },
+        "roleFamily": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "seniority": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "pageSize": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "page": {
+      "type": "object",
+      "required": ["width_mm", "height_mm", "margin_mm"],
+      "properties": {
+        "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "margin_mm": {
+          "type": "object",
+          "required": ["top", "bottom", "left", "right"],
+          "properties": {
+            "top": { "type": "number", "minimum": 0 },
+            "bottom": { "type": "number", "minimum": 0 },
+            "left": { "type": "number", "minimum": 0 },
+            "right": { "type": "number", "minimum": 0 }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "required": ["fontFamily", "dateFormat", "locationFormat"],
+      "properties": {
+        "fontFamily": { "type": "string", "minLength": 1 },
+        "dateFormat": { "type": "string", "minLength": 1 },
+        "locationFormat": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "tiers": {
+      "type": "object",
+      "required": ["Tier0", "Tier1", "Tier2"],
+      "properties": {
+        "Tier0": { "$ref": "#/definitions/tierConfig" },
+        "Tier1": { "$ref": "#/definitions/tierConfig" },
+        "Tier2": { "$ref": "#/definitions/tierConfig" }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "maxExperience",
+        "bulletsPerExperience",
+        "bulletMaxChars",
+        "maxEducation",
+        "maxSkillsLines",
+        "allowSummary",
+        "allowInterests",
+        "allowProjects",
+        "allowLeadership",
+        "allowCertifications"
+      ],
+      "properties": {
+        "maxExperience": { "type": "integer", "minimum": 0 },
+        "bulletsPerExperience": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 0 },
+            "max": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "bulletMaxChars": {
+          "type": "object",
+          "required": ["Tier0", "Tier1", "Tier2"],
+          "properties": {
+            "Tier0": { "type": "integer", "minimum": 1 },
+            "Tier1": { "type": "integer", "minimum": 1 },
+            "Tier2": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "maxEducation": { "type": "integer", "minimum": 0 },
+        "maxSkillsLines": { "type": "integer", "minimum": 0 },
+        "allowSummary": { "type": "boolean" },
+        "allowInterests": { "type": "boolean" },
+        "allowProjects": { "type": "boolean" },
+        "allowLeadership": { "type": "boolean" },
+        "allowCertifications": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "sectionOrder": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "tierConfig": {
+      "type": "object",
+      "required": ["fontSize", "lineSpacing", "paragraphSpacing"],
+      "properties": {
+        "fontSize": { "type": "number", "exclusiveMinimum": 0 },
+        "lineSpacing": { "type": "number", "exclusiveMinimum": 0 },
+        "paragraphSpacing": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

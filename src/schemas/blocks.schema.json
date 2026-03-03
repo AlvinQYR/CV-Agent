@@ -1,0 +1,97 @@
+{
+  "_comment_cn": "本文件定义生成阶段必须输出的结构化 blocks JSON。该结构为通用超集，支持多行业模板扩展。模型必须严格返回 JSON。",
+
+  "type": "object",
+  "properties": {
+    "header": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "links": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+
+    "summary": { "type": "string" },
+
+    "education": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entryWithBullets" }
+    },
+
+    "experience": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entryWithBullets" }
+    },
+
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entryWithBullets" }
+    },
+
+    "leadership": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entryWithBullets" }
+    },
+
+    "certifications": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+
+    "skills": {
+      "type": "object",
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "items": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+
+    "languages": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+
+    "interests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+
+    "customSections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+
+  "definitions": {
+    "entryWithBullets": {
+      "type": "object",
+      "properties": {
+        "organization": { "type": "string" },
+        "title": { "type": "string" },
+        "city": { "type": "string" },
+        "dates": { "type": "string" },
+        "bullets": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

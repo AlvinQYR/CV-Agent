@@ -1,0 +1,21 @@
+services:
+  cv-generation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    environment:
+      DATABASE_URL: file:./dev.db
+      ADMIN_KEY: change-me
+      OUT_DIR: ./out
+      MAX_PDF_CONCURRENCY: 1
+      PDF_CONVERT_TIMEOUT_MS: 30000
+      TEMPLATE_STRICT_FONTS: "false"
+      LLM_PROVIDER: stub
+    command: >
+      sh -c "corepack pnpm prisma db push --skip-generate &&
+      corepack pnpm prisma db seed &&
+      corepack pnpm test &&
+      corepack pnpm tsx scripts/check-template-contracts.ts &&
+      corepack pnpm tsx scripts/check-onepage.ts &&
+      corepack pnpm tsx scripts/check-compression-loop.ts"
